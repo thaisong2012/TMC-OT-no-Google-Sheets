@@ -822,7 +822,7 @@
       },
       settings: {
         dailyRate: 372,
-        wageMode: "daily",
+        wageMode: "monthly",
         monthlySalary: 12000,
         otBaseRate: 46.5,
         ssoEnabled: false,
@@ -1649,7 +1649,7 @@
     // ==================== SETTINGS, BACKUP & PROFILE ====================
     function syncSettingsInputs() {
       document.getElementById("set-daily-rate").value = appState.settings.dailyRate;
-      document.getElementById("set-wage-mode").value = appState.settings.wageMode || "daily";
+      document.getElementById("set-wage-mode").value = appState.settings.wageMode || "monthly";
       document.getElementById("set-monthly-salary").value = appState.settings.monthlySalary ?? 12000;
       document.getElementById("set-ot-rate").value = appState.settings.otBaseRate;
       document.getElementById("set-c1-start").value = appState.settings.cycle1Start;
