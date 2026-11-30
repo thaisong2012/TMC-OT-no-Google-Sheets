@@ -469,6 +469,10 @@
             </div>
           </div>
 
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+            <div><label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">รูปแบบค่าแรง</label><select id="set-wage-mode" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border px-3.5 py-2.5 text-sm"><option value="daily">รายวัน</option><option value="monthly">รายเดือน (หักวันขาดงาน)</option></select></div>
+            <div><label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">เงินเดือนประจำ (บาท/เดือน)</label><input type="number" min="0" step="any" id="set-monthly-salary" value="12000" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border px-3.5 py-2.5 text-sm font-bold"/><p class="text-[10px] text-slate-500 mt-1">หักขาดงาน 400 บาท/วัน (เงินเดือน ÷ 30)</p></div>
+          </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">ค่าแรงรายวัน (บาท/วัน)</label>
@@ -643,6 +647,7 @@
           <label for="modal-day-type" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">ประเภทวัน</label>
           <select id="modal-day-type" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-brand-500 outline-none">
             <option value="workday">วันทำงาน</option>
+            <option value="absent">ขาดงาน (ไม่รับค่าจ้าง)</option>
             <option value="weekly_holiday">วันหยุดประจำสัปดาห์</option>
             <option value="annual_holiday">วันหยุดประจำปี</option>
             <option value="special_holiday">วันหยุดพิเศษ</option>
@@ -817,6 +822,8 @@
       },
       settings: {
         dailyRate: 372,
+        wageMode: "daily",
+        monthlySalary: 12000,
         otBaseRate: 46.5,
         ssoEnabled: false,
         cycle1Start: 29,
@@ -952,7 +959,7 @@
     // Calculate financial breakdown of a single day record
     function calcRecordTotals(rec) {
       if (!rec) return { wage: 0, otHours: 0, otPay: 0, total: 0 };
-      const wage = rec.worked ? Number(rec.dailyRate ?? appState.settings.dailyRate) : 0;
+      const wage = appState.settings.wageMode === "monthly" ? 0 : (rec.worked ? Number(rec.dailyRate ?? appState.settings.dailyRate) : 0);
       const baseOt = Number(rec.otBaseRate ?? appState.settings.otBaseRate);
       let otHours = 0;
       let otPay = 0;
@@ -1192,6 +1199,16 @@
           mOtPay += t.otPay;
           mGross += t.total;
         }
+      }
+
+      if (appState.settings.wageMode === "monthly") {
+        let absentDays = 0;
+        for (let d = 1; d <= daysInMonth; d++) {
+          const rec = appState.records[formatDateKey(y, m, d)];
+          if (rec && rec.dayType === "absent") absentDays++;
+        }
+        mWage = Math.max(0, Number(appState.settings.monthlySalary || 12000) - absentDays * Number(appState.settings.monthlySalary || 12000) / 30);
+        mGross = mWage + mOtPay;
       }
 
       const ssoDeduction = appState.settings.ssoEnabled ? Math.round(Math.min(mWage * 0.05, 750) * 100) / 100 : 0;
@@ -1589,7 +1606,7 @@
       if (!modalEditingDate) return;
       const dayType = document.getElementById("modal-day-type").value;
       const isLeaveType = dayType.startsWith("leave_");
-      const worked = isLeaveType ? false : document.getElementById("modal-worked-toggle").checked;
+      const worked = (isLeaveType || dayType === "absent") ? false : document.getElementById("modal-worked-toggle").checked;
       if (!worked && modalTempOtItems.length === 0 && dayType === "workday") {
         delete appState.records[modalEditingDate];
       } else {
@@ -1632,6 +1649,8 @@
     // ==================== SETTINGS, BACKUP & PROFILE ====================
     function syncSettingsInputs() {
       document.getElementById("set-daily-rate").value = appState.settings.dailyRate;
+      document.getElementById("set-wage-mode").value = appState.settings.wageMode || "daily";
+      document.getElementById("set-monthly-salary").value = appState.settings.monthlySalary ?? 12000;
       document.getElementById("set-ot-rate").value = appState.settings.otBaseRate;
       document.getElementById("set-c1-start").value = appState.settings.cycle1Start;
       document.getElementById("set-c1-end").value = appState.settings.cycle1End;
@@ -1649,15 +1668,19 @@
     function saveRateSettings() {
       const daily = parseFloat(document.getElementById("set-daily-rate").value);
       const otRate = parseFloat(document.getElementById("set-ot-rate").value);
+      const monthlySalary = parseFloat(document.getElementById("set-monthly-salary").value);
+      const wageMode = document.getElementById("set-wage-mode").value;
       const scope = document.querySelector('input[name="rate-apply-scope"]:checked').value;
 
-      if (isNaN(daily) || daily < 0 || isNaN(otRate) || otRate < 0) {
+      if (isNaN(daily) || daily < 0 || isNaN(otRate) || otRate < 0 || isNaN(monthlySalary) || monthlySalary < 0) {
         showToast("กรุณากรอกตัวเลขค่าแรงและเรท OT ให้ถูกต้อง");
         return;
       }
 
       appState.settings.dailyRate = daily;
       appState.settings.otBaseRate = otRate;
+      appState.settings.monthlySalary = monthlySalary;
+      appState.settings.wageMode = wageMode;
 
       const todayStr = getTodayStr();
       Object.keys(appState.records).forEach(k => {
