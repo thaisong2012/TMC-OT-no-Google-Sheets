@@ -230,10 +230,10 @@
 
         <!-- Weekly Work Summary Card -->
         <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-center">
-          <h2 class="text-sm font-semibold text-slate-500 dark:text-slate-400 mb-4">สรุปการทำงานประจำวีค</h2>
+          <h2 class="text-sm font-semibold text-slate-500 dark:text-slate-400 mb-4">แสดงวันการทำงานและโอที</h2>
           <div class="grid grid-cols-2 gap-3">
             <div class="rounded-xl border border-sky-100 dark:border-sky-900/60 bg-sky-50/70 dark:bg-sky-950/30 p-3">
-              <div class="text-xs font-bold text-sky-700 dark:text-sky-300 mb-3">วีคที่ 1 (ว.1)</div>
+              <div class="text-xs font-bold text-sky-700 dark:text-sky-300 mb-3">รอบการทำงาน 1</div>
               <div class="grid grid-cols-2 gap-2">
                 <div>
                   <div class="text-[11px] text-slate-500 dark:text-slate-400">วันทำงาน</div>
@@ -249,7 +249,7 @@
               </div>
             </div>
             <div class="rounded-xl border border-purple-100 dark:border-purple-900/60 bg-purple-50/70 dark:bg-purple-950/30 p-3">
-              <div class="text-xs font-bold text-purple-700 dark:text-purple-300 mb-3">วีคที่ 2 (ว.2)</div>
+              <div class="text-xs font-bold text-purple-700 dark:text-purple-300 mb-3">รอบการทำงาน 2</div>
               <div class="grid grid-cols-2 gap-2">
                 <div>
                   <div class="text-[11px] text-slate-500 dark:text-slate-400">วันทำงาน</div>
@@ -275,7 +275,7 @@
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300">รอบวีคที่ 1 (ว.1)</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300">รอบการทำงาน 1</span>
               <div class="flex items-center gap-1.5">
                 <span id="c1-sso-badge" class="hidden text-[10px] font-semibold text-rose-500 bg-rose-50 dark:bg-rose-950/60 px-1.5 py-0.5 rounded">หัก ปกส.</span>
                 <span id="c1-days-badge" class="text-xs text-slate-500 dark:text-slate-400 font-medium">0 วันงาน</span>
@@ -299,7 +299,7 @@
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300">รอบวีคที่ 2 (ว.2)</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300">รอบการทำงาน 2</span>
               <div class="flex items-center gap-1.5">
                 <span id="c2-sso-badge" class="hidden text-[10px] font-semibold text-rose-500 bg-rose-50 dark:bg-rose-950/60 px-1.5 py-0.5 rounded">หัก ปกส.</span>
                 <span id="c2-days-badge" class="text-xs text-slate-500 dark:text-slate-400 font-medium">0 วันงาน</span>
@@ -319,23 +319,22 @@
           </div>
         </div>
 
-        <!-- Weekly Income Summary Card -->
+        <!-- Monthly Net Summary Card -->
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">สรุปรายได้ประจำวีค</span>
-            <span id="week-income-sso-badge" class="hidden text-[10px] font-medium text-rose-500 bg-rose-50 dark:bg-rose-950/60 px-2 py-0.5 rounded-md">หัก ปกส.</span>
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">สรุปสุทธิเดือนนี้</span>
+              <span id="month-sso-badge" class="hidden text-[11px] font-medium text-rose-500 bg-rose-50 dark:bg-rose-950/60 px-2 py-0.5 rounded-md">หัก ปกส. แล้ว</span>
+            </div>
+            <div id="month-summary-label" class="text-xs text-slate-500 dark:text-slate-400 font-medium mb-3">ยอดรวมตามปฏิทิน</div>
+            <div class="flex items-baseline gap-1.5">
+              <span id="card-month-net" class="text-2xl font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">0.00</span>
+              <span class="text-xs text-slate-500">บาท</span>
+            </div>
           </div>
-          <div class="space-y-3">
-            <div class="rounded-xl bg-sky-50 dark:bg-sky-950/30 p-3">
-              <div class="text-xs font-bold text-sky-700 dark:text-sky-300 mb-1">วีคที่ 1 (ว.1)</div>
-              <div class="text-xl font-bold text-emerald-600 dark:text-emerald-400 tabular-nums"><span id="card-week1-net">0.00</span> ฿</div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">ก่อนหัก <span id="card-week1-gross">0.00</span> ฿ · ปกส. <span id="card-week1-sso">0.00</span> ฿</div>
-            </div>
-            <div class="rounded-xl bg-purple-50 dark:bg-purple-950/30 p-3">
-              <div class="text-xs font-bold text-purple-700 dark:text-purple-300 mb-1">วีคที่ 2 (ว.2)</div>
-              <div class="text-xl font-bold text-emerald-600 dark:text-emerald-400 tabular-nums"><span id="card-week2-net">0.00</span> ฿</div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">ก่อนหัก <span id="card-week2-gross">0.00</span> ฿ · ปกส. <span id="card-week2-sso">0.00</span> ฿</div>
-            </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-1 text-xs text-slate-600 dark:text-slate-400">
+            <div class="flex justify-between"><span>ยอดรับรวมก่อนหัก:</span> <strong id="card-month-gross" class="text-slate-800 dark:text-slate-200 tabular-nums">0.00 ฿</strong></div>
+            <div class="flex justify-between"><span>หักประกันสังคม (5%):</span> <strong id="card-month-sso" class="text-rose-500 tabular-nums">-0.00 ฿</strong></div>
           </div>
         </div>
 
@@ -395,8 +394,8 @@
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2 text-xs">
           <span class="font-semibold text-slate-700 dark:text-slate-200">คำอธิบายป้าย:</span>
-          <span class="px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 font-semibold">ว.1 = รอบวีคที่ 1</span>
-          <span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-semibold">ว.2 = รอบวีคที่ 2</span>
+          <span class="px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 font-semibold">รอบการทำงาน 1</span>
+          <span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-semibold">รอบการทำงาน 2</span>
           <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-semibold">✓ มาทำงาน</span>
         </div>
 
@@ -453,7 +452,7 @@
             <thead>
               <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500 dark:text-slate-400">
                 <th class="py-3 px-3">วันที่</th>
-                <th class="py-3 px-2">รอบวีค</th>
+                <th class="py-3 px-2">รอบการทำงาน</th>
                 <th class="py-3 px-2">สถานะ</th>
                 <th class="py-3 px-2 text-right">ค่าแรงปกติ</th>
                 <th class="py-3 px-2 text-right">รายการ OT</th>
@@ -548,7 +547,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <button type="button" onclick="applyCyclePreset('29-13')" class="px-3 py-2 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50/60 dark:bg-brand-950/40 hover:bg-brand-100 dark:hover:bg-brand-900/50 text-brand-700 dark:text-brand-300 text-xs font-semibold text-left transition-colors">
                 <div>29 - 13 / 14 - 28</div>
-                <div class="text-[10px] font-normal opacity-80">รอบโรงงาน (ว.1 ข้ามเดือน)</div>
+                <div class="text-[10px] font-normal opacity-80">รอบการทำงาน 1 (ข้ามเดือน)</div>
               </button>
               <button type="button" onclick="applyCyclePreset('1-15')" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold text-left transition-colors">
                 <div>1 - 15 / 16 - สิ้นเดือน</div>
@@ -559,7 +558,7 @@
 
           <div class="grid grid-cols-2 gap-3">
             <div class="p-3 rounded-xl bg-sky-50/60 dark:bg-sky-950/30 border border-sky-100 dark:border-sky-900/50 space-y-2">
-              <span class="text-xs font-bold text-sky-700 dark:text-sky-300 block">รอบวีคที่ 1 (ว.1)</span>
+              <span class="text-xs font-bold text-sky-700 dark:text-sky-300 block">รอบการทำงาน 1</span>
               <div class="flex items-center gap-1.5 text-xs">
                 <span>เริ่มวันที่</span>
                 <input type="number" min="1" max="31" id="set-c1-start" class="w-14 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2 py-1 text-center font-bold" />
@@ -570,7 +569,7 @@
             </div>
 
             <div class="p-3 rounded-xl bg-purple-50/60 dark:bg-purple-950/30 border border-purple-100 dark:border-purple-900/50 space-y-2">
-              <span class="text-xs font-bold text-purple-700 dark:text-purple-300 block">รอบวีคที่ 2 (ว.2)</span>
+              <span class="text-xs font-bold text-purple-700 dark:text-purple-300 block">รอบการทำงาน 2</span>
               <div class="flex items-center gap-1.5 text-xs">
                 <span>เริ่มวันที่</span>
                 <input type="number" min="1" max="31" id="set-c2-start" class="w-14 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2 py-1 text-center font-bold" />
@@ -653,7 +652,7 @@
       <!-- Modal Header -->
       <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
         <div>
-          <span id="modal-cycle-badge" class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 mb-1">รอบวีคที่ 1</span>
+          <span id="modal-cycle-badge" class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 mb-1">รอบการทำงาน 1</span>
           <h3 id="modal-date-title" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">วันพุธที่ 18 พฤศจิกายน 2569</h3>
         </div>
         <button onclick="closeDayModal()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white transition-colors">
@@ -1007,13 +1006,13 @@
       const { cycle1Start, cycle1End, cycle2Start, cycle2End } = appState.settings;
       if (cycle1Start > cycle1End) {
         // Cross-month Cycle 1 (e.g. 29 - 13)
-        if (day <= cycle1End) return { label: "ว.1", type: 1 };
-        if (day >= cycle2Start && day <= cycle2End) return { label: "ว.2", type: 2 };
-        if (day >= cycle1Start) return { label: "ว.1 (เดือนหน้า)", type: 1 };
+        if (day <= cycle1End) return { label: "รอบการทำงาน 1", type: 1 };
+        if (day >= cycle2Start && day <= cycle2End) return { label: "รอบการทำงาน 2", type: 2 };
+        if (day >= cycle1Start) return { label: "รอบการทำงาน 1 (เดือนหน้า)", type: 1 };
       } else {
         // Same-month Cycle 1 (e.g. 1 - 15 / 16 - 31)
-        if (day >= cycle1Start && day <= cycle1End) return { label: "ว.1", type: 1 };
-        if (day >= cycle2Start && day <= cycle2End) return { label: "ว.2", type: 2 };
+        if (day >= cycle1Start && day <= cycle1End) return { label: "รอบการทำงาน 1", type: 1 };
+        if (day >= cycle2Start && day <= cycle2End) return { label: "รอบการทำงาน 2", type: 2 };
       }
       return null;
     }
@@ -1237,14 +1236,12 @@
       document.getElementById("c2-sso").innerText = ssoOn ? `-${formatMoney(cycles.c2.sso)} ฿` : `0.00 ฿ (ปิดอยู่)`;
       document.getElementById("c2-sso-badge").classList.toggle("hidden", !ssoOn);
 
-      // 4. Weekly Income Summary (Week 1 / Week 2)
-      document.getElementById("card-week1-net").innerText = formatMoney(cycles.c1.total);
-      document.getElementById("card-week1-gross").innerText = formatMoney(cycles.c1.gross);
-      document.getElementById("card-week1-sso").innerText = ssoOn ? `-${formatMoney(cycles.c1.sso)}` : "0.00";
-      document.getElementById("card-week2-net").innerText = formatMoney(cycles.c2.total);
-      document.getElementById("card-week2-gross").innerText = formatMoney(cycles.c2.gross);
-      document.getElementById("card-week2-sso").innerText = ssoOn ? `-${formatMoney(cycles.c2.sso)}` : "0.00";
-      document.getElementById("week-income-sso-badge").classList.toggle("hidden", !ssoOn);
+      // 4. Monthly Net Summary Card
+      document.getElementById("month-summary-label").innerText = `ยอดรวมเดือน ${THAI_MONTHS[m]}`;
+      document.getElementById("card-month-net").innerText = formatMoney(mNet);
+      document.getElementById("card-month-gross").innerText = `${formatMoney(mGross)} ฿`;
+      document.getElementById("card-month-sso").innerText = ssoOn ? `-${formatMoney(ssoDeduction)} ฿` : `0.00 ฿ (ปิดอยู่)`;
+      document.getElementById("month-sso-badge").classList.toggle("hidden", !ssoOn);
 
       // 5. Yearly Summary & 12-Month Chart Data
       let yWorkDays = 0, yWage = 0, yOtHours = 0, yOtPay = 0, yTotal = 0;
