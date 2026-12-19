@@ -228,21 +228,41 @@
           </div>
         </div>
 
-        <!-- Monthly Summary Stats Card -->
+        <!-- Weekly Work Summary Card -->
         <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-center">
-          <h2 class="text-sm font-semibold text-slate-500 dark:text-slate-400 mb-4">สรุปการทำงานประจำเดือน</h2>
-          <div class="grid grid-cols-3 gap-2 text-center">
-            <div class="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-3">
-              <div class="text-[11px] text-slate-500 dark:text-slate-400">วันทำงาน</div>
-              <div class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 tabular-nums"><span id="dash-month-days">0</span> วัน</div>
+          <h2 class="text-sm font-semibold text-slate-500 dark:text-slate-400 mb-4">สรุปการทำงานประจำวีค</h2>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl border border-sky-100 dark:border-sky-900/60 bg-sky-50/70 dark:bg-sky-950/30 p-3">
+              <div class="text-xs font-bold text-sky-700 dark:text-sky-300 mb-3">วีคที่ 1 (ว.1)</div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400">วันทำงาน</div>
+                  <div class="text-base font-bold text-slate-800 dark:text-slate-100 tabular-nums"><span id="dash-week1-days">0</span> วัน</div>
+                </div>
+                <div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400">OT รวม</div>
+                  <div class="text-base font-bold text-brand-600 dark:text-brand-400 tabular-nums"><span id="dash-week1-ot-hours">0</span> ชม.</div>
+                </div>
+              </div>
+              <div class="mt-2 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-xs text-slate-600 dark:text-slate-300">
+                ค่า OT: <strong id="dash-week1-ot-pay" class="text-brand-600 dark:text-brand-400">0.00 ฿</strong>
+              </div>
             </div>
-            <div class="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-3">
-              <div class="text-[11px] text-slate-500 dark:text-slate-400">ชั่วโมง OT รวม</div>
-              <div class="text-sm sm:text-base font-bold text-brand-600 dark:text-brand-400 tabular-nums"><span id="dash-month-ot-hours">0</span> ชม.</div>
-            </div>
-            <div class="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-3">
-              <div class="text-[11px] text-slate-500 dark:text-slate-400">เฉลี่ยรายได้/วัน</div>
-              <div class="text-sm sm:text-base font-bold text-emerald-600 dark:text-emerald-400 tabular-nums"><span id="dash-month-avg">0</span> ฿</div>
+            <div class="rounded-xl border border-purple-100 dark:border-purple-900/60 bg-purple-50/70 dark:bg-purple-950/30 p-3">
+              <div class="text-xs font-bold text-purple-700 dark:text-purple-300 mb-3">วีคที่ 2 (ว.2)</div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400">วันทำงาน</div>
+                  <div class="text-base font-bold text-slate-800 dark:text-slate-100 tabular-nums"><span id="dash-week2-days">0</span> วัน</div>
+                </div>
+                <div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400">OT รวม</div>
+                  <div class="text-base font-bold text-brand-600 dark:text-brand-400 tabular-nums"><span id="dash-week2-ot-hours">0</span> ชม.</div>
+                </div>
+              </div>
+              <div class="mt-2 pt-2 border-t border-purple-200/70 dark:border-purple-900/60 text-xs text-slate-600 dark:text-slate-300">
+                ค่า OT: <strong id="dash-week2-ot-pay" class="text-brand-600 dark:text-brand-400">0.00 ฿</strong>
+              </div>
             </div>
           </div>
         </div>
@@ -1184,42 +1204,16 @@
         document.getElementById("dash-today-status").innerText = "ยังไม่บันทึก";
       }
 
-      // 2. Current Selected Month Stats
-      const daysInMonth = new Date(y, m + 1, 0).getDate();
-      let mWorkDays = 0, mWage = 0, mOtHours = 0, mOtPay = 0, mGross = 0;
-
-      for (let d = 1; d <= daysInMonth; d++) {
-        const k = formatDateKey(y, m, d);
-        const rec = appState.records[k];
-        if (rec) {
-          const t = calcRecordTotals(rec);
-          if (rec.worked) mWorkDays++;
-          mWage += t.wage;
-          mOtHours += t.otHours;
-          mOtPay += t.otPay;
-          mGross += t.total;
-        }
-      }
-
-      if (appState.settings.wageMode === "monthly") {
-        let absentDays = 0;
-        for (let d = 1; d <= daysInMonth; d++) {
-          const rec = appState.records[formatDateKey(y, m, d)];
-          if (rec && rec.dayType === "absent") absentDays++;
-        }
-        mWage = Math.max(0, Number(appState.settings.monthlySalary || 12000) - absentDays * Number(appState.settings.monthlySalary || 12000) / 30);
-        mGross = mWage + mOtPay;
-      }
-
-      const ssoDeduction = appState.settings.ssoEnabled ? Math.round(Math.min(mWage * 0.05, 750) * 100) / 100 : 0;
-      const mNet = Math.max(0, Math.round((mGross - ssoDeduction) * 100) / 100);
-
-      document.getElementById("dash-month-days").innerText = mWorkDays;
-      document.getElementById("dash-month-ot-hours").innerText = Math.round(mOtHours * 100) / 100;
-      document.getElementById("dash-month-avg").innerText = mWorkDays > 0 ? Math.round(mNet / mWorkDays).toLocaleString("en-US") : "0";
-
-      // 3. Pay Cycles (Cross-Month Intelligent Logic)
+      // 2. Calculate weekly work summaries using the configured Week 1 / Week 2 cutoff dates
       const cycles = calculatePayCycles(y, m);
+      document.getElementById("dash-week1-days").innerText = cycles.c1.workDays;
+      document.getElementById("dash-week1-ot-hours").innerText = cycles.c1.otHours;
+      document.getElementById("dash-week1-ot-pay").innerText = `${formatMoney(cycles.c1.otPay)} ฿`;
+      document.getElementById("dash-week2-days").innerText = cycles.c2.workDays;
+      document.getElementById("dash-week2-ot-hours").innerText = cycles.c2.otHours;
+      document.getElementById("dash-week2-ot-pay").innerText = `${formatMoney(cycles.c2.otPay)} ฿`;
+
+      // 3. Pay Cycle income summaries (Cross-Month Intelligent Logic)
       const ssoOn = appState.settings.ssoEnabled;
 
       document.getElementById("c1-days-badge").innerText = `${cycles.c1.workDays} วันงาน`;
